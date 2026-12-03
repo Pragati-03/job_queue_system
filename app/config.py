@@ -7,7 +7,14 @@ class Settings(BaseSettings):
     environment: str = "development"
     debug: bool = False
 
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="JQ_")
+    database_url: str
+    redis_url: str | None = None
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_prefix="JQ_",
+        extra="ignore"
+    )
 
 
 settings = Settings()
