@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     database_url: str
     redis_url: str | None = None
+    test_database_url: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",

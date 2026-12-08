@@ -2,7 +2,7 @@ import logging
 
 from fastapi import FastAPI
 
-from app.api import health
+from app.api import health,jobs
 from app.config import settings
 
 logging.basicConfig(
@@ -18,6 +18,7 @@ app = FastAPI(
 )
 
 app.include_router(health.router)
+app.include_router(jobs.router)
 
 
 @app.get("/")
