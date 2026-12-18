@@ -2,3 +2,5 @@ venv/
 __pycache__/
 .env
 *.pycscratch_*.py
+
+scratch_*.py
