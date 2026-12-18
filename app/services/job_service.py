@@ -5,6 +5,13 @@ from sqlalchemy.orm import Session
 
 from app.models import Job, JobStatus
 from app.schemas.job import JobCreate
+import logging
+
+import redis
+
+from app.queue.job_queue import enqueue_job
+
+logger = logging.getLogger(__name__)
 
 class JobNotFoundError(Exception):
     pass
@@ -31,6 +38,12 @@ def create_job(db: Session, data: JobCreate) -> Job:
     db.add(job)
     db.commit()
     db.refresh(job)
+    try:
+        enqueue_job(job.id, job.run_at)
+    except redis.RedisError:
+        logger.exception(
+            "Failed to enqueue job id=%s; it stays PENDING in the database", job.id
+        )
     return job
 
 

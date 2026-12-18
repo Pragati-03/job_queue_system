@@ -8,8 +8,10 @@ class Settings(BaseSettings):
     debug: bool = False
 
     database_url: str
-    redis_url: str | None = None
+    redis_url: str 
+    queue_prefix: str = "jq"
     test_database_url: str | None = None
+    scheduler_interval_seconds: float = 5.0
 
     model_config = SettingsConfigDict(
         env_file=".env",

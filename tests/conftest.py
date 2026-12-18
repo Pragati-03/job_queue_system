@@ -7,6 +7,8 @@ from app.config import settings
 from app.database import Base, get_db
 from app.main import app
 
+from app.queue.job_queue import delayed_key, ready_key
+from app.queue.redis_client import get_redis
 
 @pytest.fixture(scope="session")
 def engine():
@@ -31,7 +33,9 @@ def db_session(engine):
 
 
 @pytest.fixture()
-def client(engine):
+def client(engine, monkeypatch):
+    monkeypatch.setattr(settings, "queue_prefix", "jq:test")
+    get_redis().delete(ready_key(), delayed_key())
     TestSession = sessionmaker(bind=engine)
 
     def override_get_db():
